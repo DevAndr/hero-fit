@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 import { Monitor, Moon, Palette, Sun, type LucideIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { NewYearSetting } from "@/components/app/new-year";
 
 const THEMES: { value: string; label: string; icon: LucideIcon }[] = [
   { value: "light", label: "Светлая", icon: Sun },
@@ -60,6 +61,7 @@ export function ThemeSettings({ skin }: { skin?: WornSkin }) {
           </label>
         ))}
       </RadioGroup>
+      <NewYearSetting />
     </section>
   );
 }
@@ -73,6 +75,7 @@ export function TelegramThemeNote({ skin }: { skin?: WornSkin }) {
         Оформление
       </h2>
       {skin ? <SkinNote skin={skin} /> : <p className="text-sm text-muted-foreground">Тема — как в Telegram</p>}
+      <NewYearSetting />
     </section>
   );
 }

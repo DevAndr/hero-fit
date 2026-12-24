@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 28">
+  <defs>
+    <linearGradient id="felt" x2=".6" y2="1">
+      <stop stop-color="#ff6761"/>
+      <stop offset=".56" stop-color="#ed3344"/>
+      <stop offset="1" stop-color="#b50932"/>
+    </linearGradient>
+    <linearGradient id="fur" x2="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#e0f4ff"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round">
+    <path d="M3 16C6 5 11 1 18 1c7 0 14 5 21 17l-8 2-12-9 1 9Z" fill="url(#felt)" stroke="#ac1739"/>
+    <path fill="#b91b39" d="M14 5q-3 6-2 11l10 3-2-9Z"/>
+    <path d="M11 14q1-6 4-6 14-1 22 9 4 5 0 9-3 2-6-1-5-6-18-8-3 0-2-3Z" fill="url(#fur)" stroke="#b3cee1"/>
+    <circle cx="6.4" cy="16" r="5.7" fill="url(#fur)" stroke="#b3cee1"/>
+  </g>
+</svg>
