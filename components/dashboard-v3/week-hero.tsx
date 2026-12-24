@@ -3,6 +3,7 @@ import { ArrowRight, Check, Play, Snowflake } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import type { StripDay } from "@/lib/dashboard/v3";
 import { cn } from "@/lib/utils";
+import winter from "@/components/app/new-year.module.css";
 
 const WEEKDAYS = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
 const fullDay = new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
@@ -35,10 +36,10 @@ export function WeekHero(props: {
   return (
     <section
       aria-label="Сегодня"
-      className="space-y-4 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/20 via-primary/5 to-transparent p-5"
+      className={cn(winter.hero, "space-y-4 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/20 via-primary/5 to-transparent p-5")}
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+      <div className={cn(winter.intro, "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between")}>
+        <div className={winter.greeting}>
           <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Привет, {props.name}!</h1>
           <p className="mt-1 text-sm text-muted-foreground" data-testid="week-headline">
             {props.headline}
@@ -74,7 +75,7 @@ export function WeekHero(props: {
             </li>
           ))}
         </ul>
-        <div className="flex flex-wrap gap-2 text-sm">
+        <div className={cn(winter.chips, "flex flex-wrap gap-2 text-sm")}>
           <Link href="/achievements" className="rounded-full bg-muted/60 px-3 py-1 font-medium hover:bg-muted">
             <span className="text-xp">⚡</span> Ур. {props.level.level} · {props.level.percent} %
           </Link>

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { AchievementToaster } from "@/components/achievements/achievement-toaster";
 import { AppShell } from "@/components/app/app-shell";
+import { NEW_YEAR_COOKIE, newYearMode } from "@/lib/new-year";
 import { TimezoneSync } from "@/components/app/timezone-sync";
 import { NavigationProgress } from "@/components/app/navigation-progress";
 import { DailyChest } from "@/components/progress/daily-chest";
@@ -39,7 +40,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await requireUser();
-  const timeZone = (await cookies()).get(TIMEZONE_COOKIE)?.value;
+  const cookieStore = await cookies();
+  const timeZone = cookieStore.get(TIMEZONE_COOKIE)?.value;
   const visit = await recordDailyVisit(user, timeZone);
   const chestOpened = user.chestOpenedDay?.toISOString().slice(0, 10) === visit.today;
   const [unseen, feed, flags, pendingClubs, alerts, newFeedback] = await Promise.all([
@@ -64,6 +66,8 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const shell = (
     <AppShell
       user={user}
+      today={visit.today}
+      decor={newYearMode(cookieStore.get(NEW_YEAR_COOKIE)?.value)}
       pendingClubs={pendingClubs}
       newFeedback={newFeedback}
       cosmetics={cosmetics}
