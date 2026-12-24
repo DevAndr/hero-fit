@@ -1,0 +1,109 @@
+.festive .logo {
+  position: relative;
+}
+
+.festive .logo::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 2.3rem;
+  height: 1.5rem;
+  left: -0.65rem;
+  top: -0.7rem;
+  background: url("../../assets/new-year/hat.svg") center / contain no-repeat;
+}
+
+/* Гирлянда уезжает с содержимым, чтобы не перекрывать его под липкой шапкой. */
+.festive .content {
+  background: url("../../assets/new-year/lights.svg") center top / auto 1.25rem repeat-x;
+}
+
+.festive .hero {
+  --frost: color-mix(in oklch, var(--chart-2) 10%, var(--card));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(115deg, var(--frost), var(--card) 50%, var(--frost));
+}
+
+.festive .hero::before,
+.festive .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 8.5rem;
+  mask-image: linear-gradient(to right, transparent 7%, black 42%),
+    linear-gradient(to top, transparent, black 30%);
+  mask-composite: intersect;
+}
+
+.festive .hero::before {
+  background: url("../../assets/new-year/alpine.webp") right top / auto 100% no-repeat;
+}
+
+.festive .hero::after {
+  background-image:
+    radial-gradient(circle at 21px 29px, white 1.2px, transparent 1.7px),
+    radial-gradient(circle at 66px 55px, #fffc 0.8px, transparent 1.3px),
+    radial-gradient(circle at 36px 94px, #fffd 1.6px, transparent 2.2px);
+  background-size: 91px 112px, 73px 112px, 127px 112px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .festive .hero::after {
+    animation: snowfall 9s linear infinite;
+  }
+}
+
+@keyframes snowfall {
+  to { background-position: 0 112px, 0 224px, 0 112px; }
+}
+
+.festive .greeting {
+  overflow-wrap: anywhere;
+  padding-right: 40%;
+  min-height: 6.5rem;
+}
+
+@media (max-width: 24rem) {
+  .festive .chips {
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+  }
+
+  .festive .chips > * {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .festive .hero {
+    min-height: 13rem;
+    padding-right: 38%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .festive .hero::before,
+  .festive .hero::after {
+    width: auto;
+    aspect-ratio: 2;
+    max-width: 48%;
+    height: 100%;
+    mask-image: linear-gradient(to right, transparent 13%, black 45%);
+  }
+
+  .festive .intro {
+    flex-wrap: wrap;
+  }
+
+  .festive .greeting {
+    min-height: 0;
+    padding-right: 0;
+  }
+}

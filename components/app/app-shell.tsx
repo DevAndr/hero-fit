@@ -6,6 +6,9 @@ import { StreakFlame } from "@/components/lottie/streak-flame";
 import { XpBar } from "@/components/progress/xp-bar";
 import { BottomNav, SidebarNav } from "@/components/app/nav-links";
 import { UserMenu } from "@/components/app/user-menu";
+import { NewYearShell } from "@/components/app/new-year";
+import type { NewYearMode } from "@/lib/new-year";
+import winter from "./new-year.module.css";
 import type { Cosmetics } from "@/lib/shop/cosmetics";
 import type { CurrentUser } from "@/lib/auth/dal";
 import { levelProgress } from "@/lib/progress/level";
@@ -17,7 +20,7 @@ import { cn } from "@/lib/utils";
 function Logo() {
   return (
     <Link href="/dashboard" className="flex items-center gap-2 font-black tracking-tight">
-      <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+      <span className={cn(winter.logo, "flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground")}>
         <Dumbbell className="size-4" />
       </span>
       <span className="text-lg">Hero Fit</span>
@@ -60,6 +63,8 @@ function StreakBadge({ user }: { user: CurrentUser }) {
 
 export function AppShell({
   user,
+  today,
+  decor,
   chest,
   notifications,
   alerts,
@@ -71,6 +76,8 @@ export function AppShell({
   children,
 }: {
   user: CurrentUser;
+  today: string;
+  decor: NewYearMode;
   /** Есть непросмотренный видимый релиз «Что нового» (с учётом флагов — считает layout). */
   whatsNewUnseen?: boolean;
   /** Заявок на клубы на проверке — только админу приложения. */
@@ -90,7 +97,7 @@ export function AppShell({
 }) {
   return (
     // ym-hide-content — вебвизор Метрики не записывает текст кабинета (веса, ники, почта)
-    <div className="ym-hide-content flex min-h-full flex-1">
+    <NewYearShell today={today} initial={decor} className="ym-hide-content flex min-h-full flex-1">
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-r p-4 lg:flex">
         <Logo />
         <SidebarNav isCoach={user.isCoach} />
@@ -122,11 +129,11 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 px-4 pt-6 pb-[calc(6rem+var(--tg-safe-bottom))] lg:px-8 lg:pb-10">{children}</main>
+        <main className={cn(winter.content, "flex-1 px-4 pt-6 pb-[calc(6rem+var(--tg-safe-bottom))] lg:px-8 lg:pb-10")}>{children}</main>
       </div>
 
       <BottomNav isCoach={user.isCoach} />
-    </div>
+    </NewYearShell>
   );
 }
 
