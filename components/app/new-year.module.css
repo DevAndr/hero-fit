@@ -15,7 +15,7 @@
 
 /* Гирлянда уезжает с содержимым, чтобы не перекрывать его под липкой шапкой. */
 .festive .content {
-  background: url("../../assets/new-year/lights.svg") center top / auto 1.25rem repeat-x;
+  background: url("/new-year/lights.svg") center top / auto 1.25rem repeat-x;
 }
 
 .festive .hero {
@@ -54,6 +54,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Фоновый SVG не наследует системное предпочтение движения из документа. */
+  .festive .content {
+    background-image: url("/new-year/lights.svg#twinkle");
+  }
+
   .festive .hero::after {
     animation: snowfall 9s linear infinite;
   }
