@@ -20,10 +20,24 @@ test("new year: decoration persists independently of the theme and can be reset"
   const scene = () => hero.evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
   await expect.poll(scene).toContain("alpine");
   await expect.poll(() => hero.evaluate((el) => getComputedStyle(el, "::after").animationName)).toBe("none");
+  // Встроенный SVG переключается фрагментом URL. Проверяем и собранный CSS, и реальные огоньки.
+  const main = page.getByRole("main");
+  const garland = () => main.evaluate((el) => getComputedStyle(el).backgroundImage);
+  await expect.poll(garland).toContain("lights.svg");
+  expect(await garland()).not.toContain("#twinkle");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(garland).toContain("lights.svg#twinkle");
+  const { x, y } = (await main.boundingBox())!;
+  const lights = () => page.screenshot({ clip: { x, y, width: 216, height: 20 } });
+  const frame = await lights();
+  await expect.poll(async () => (await lights()).equals(frame)).toBe(false);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(garland).not.toContain("#twinkle");
   await page.goto("/settings");
   await decor.selectOption("off");
   await page.goto("/dashboard");
   await expect.poll(scene).toBe("none");
+  await expect.poll(garland).toBe("none");
   await page.goto("/settings");
   await decor.selectOption("auto");
   await page.reload();
